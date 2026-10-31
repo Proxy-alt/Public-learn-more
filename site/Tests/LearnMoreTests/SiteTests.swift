@@ -27,3 +27,12 @@ let site = makeSite(url: "https://example.com")
     #expect(home.contains(#"href="/legal/""#))
     #expect(!home.contains("<script>"))
 }
+
+// Hosts such as `serve` and Netlify redirect index.html URLs, and some of them lose the query
+// that names the game, which sends the player back to the library.
+@Test func gameLinksUseTheCanonicalPlayURL() async throws {
+    let check = try await checkEveryRoute(site)
+    let home = try #require(check.html["/"])
+    #expect(home.contains(#"href="/play/?Slope""#))
+    #expect(!home.contains("/play/index.html"))
+}

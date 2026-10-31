@@ -171,7 +171,7 @@ function displayGame(game) {
 	game.openJustRedirect = game.openJustRedirect === true;
 
 	gameCard.innerHTML = `
-        <a href="${game.openJustRedirect ? game.url : `/play/index.html?${encodeURIComponent(game.name)}`}" data-name="${game.name}" class="app-card">
+        <a href="${game.openJustRedirect ? game.url : `/play/?${encodeURIComponent(game.name)}`}" data-name="${game.name}" class="app-card">
         <div style="position: relative; display: inline-block;">
             <img class="app-image" src="${gameImageSource}" alt="" loading="lazy" onerror="handleImageError(event)">
             ${
@@ -364,7 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	// Helper function to create a game item
 	function createGameItem(game) {
 		const gameItem = document.createElement("a");
-		gameItem.href = `/play/index.html?${encodeURIComponent(game.name)}`;
+		gameItem.href = `/play/?${encodeURIComponent(game.name)}`;
 		gameItem.classList.add(
 			"game-item",
 			"relative",

@@ -16,7 +16,7 @@ struct FeaturedGame: Sendable {
     ]
 
     var playURL: String {
-        Route.play.path + "index.html?" + (name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? name)
+        Route.play.path + "?" + (name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? name)
     }
 }
 

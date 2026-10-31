@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : game.imageSrc;
 
       const gameCard = document.createElement('a');
-      gameCard.href = `/play/index.html?${encodeURIComponent(game.name)}`;
+      gameCard.href = `/play/?${encodeURIComponent(game.name)}`;
       gameCard.classList.add('randcard');
       gameCard.innerHTML = `
         <img src="${imageSrc}" class="card-img-top img-fluid" alt="${game.name}" style="height: 120px; object-fit: cover;">

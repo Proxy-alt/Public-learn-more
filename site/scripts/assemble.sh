@@ -6,7 +6,7 @@ ROOT=$(cd .. && pwd)
 
 swift run swift-astro build
 
-rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude .DS_Store --exclude /site --exclude /public \
+rsync -a --exclude .git --exclude .github --exclude .claude --exclude .gitignore --exclude .DS_Store --exclude /site --exclude /public \
     --exclude /index.html --exclude /library.html --exclude /settings.html --exclude /export.html \
     --exclude /loading.html --exclude /404.html --exclude /play/index.html \
     --exclude /legal/ "$ROOT/" dist/
@@ -21,6 +21,9 @@ for page in library settings export loading; do
 done
 cp dist/legal/Privacy/index.html dist/legal/Privacy.html
 cp dist/legal/cookie/index.html dist/legal/cookie.html
+
+# For local testing with `npx serve dist`: its clean URLs drop queries and break games' relative paths.
+printf '{ "cleanUrls": ["!**/*.html"] }\n' > dist/serve.json
 
 # Skerry's default policy forbids JavaScript, and these pages need it.
 rm -f dist/_headers
