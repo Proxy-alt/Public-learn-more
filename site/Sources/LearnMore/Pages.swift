@@ -86,6 +86,8 @@ struct HomePage: PrerenderedPage {
 }
 
 struct LibraryPage: PrerenderedPage {
+    let games: [Game]
+
     var meta: PageMeta {
         PageMeta(title: "Games | Hypackel", description: "Browse and search the Hypackel games library.").exactTitle()
     }
@@ -95,11 +97,11 @@ struct LibraryPage: PrerenderedPage {
     }
 
     var content: some HTML {
-        div(.class("full-image-container")) {}
-        section(.class("recent")) {
-            h2(.id("recentplaystext")) { "Jump back in" }
+        // gms.js reveals this when the browser has saved games to show.
+        section(.class("recent"), .custom(name: "hidden", value: "")) {
+            h2 { "Jump back in" }
             div(.class("recent-row")) {
-                button(.class("prev-button hidden"), .custom(name: "aria-label", value: "Scroll back")) {
+                button(.class("prev-button"), .custom(name: "hidden", value: ""), .custom(name: "aria-label", value: "Scroll back")) {
                     arrow("M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75")
                 }
                 button(.class("next-button"), .custom(name: "aria-label", value: "Scroll forward")) {
@@ -107,23 +109,30 @@ struct LibraryPage: PrerenderedPage {
                 }
                 div(.id("recentPlaysContainer")) {}
             }
-            div(.id("spacerOfRecentPlays")) {}
         }
         AdSlot(slot: "5552399251", responsive: true)
         div {
             div(.class("library-head")) {
                 h1 {
                     "Games"
-                    span(.class("game-count"), .id("objectCount")) {}
+                    span(.class("game-count")) { String(games.count) }
                 }
+                // Search needs JavaScript, so gms.js reveals it.
                 input(
-                    .custom(name: "type", value: "search"), .class("search"), .id("searchInput"),
+                    .custom(name: "type", value: "search"), .class("search"), .id("searchInput"), .custom(name: "hidden", value: ""),
                     .custom(name: "placeholder", value: "Search games or tags…"), .custom(name: "aria-label", value: "Search games or tags"),
                     .custom(name: "autocomplete", value: "off")
                 )
             }
-            div(.id("app-list"), .class("library-games")) {}
-            p(.id("noResults"), .class("muted"), .custom(name: "role", value: "status")) { "No games match your search. Try a different name or tag." }
+            div(.id("app-list"), .class("library-games")) {
+                for game in games {
+                    a(.class("app-card"), .href(game.playURL), .custom(name: "data-name", value: game.name), .custom(name: "data-tags", value: game.tags ?? "")) {
+                        img(.class("app-image"), .src(game.imageURL), .alt(""), .custom(name: "loading", value: "lazy"), .custom(name: "width", value: "320"), .custom(name: "height", value: "200"))
+                        h2(.class("gms-title")) { game.name }
+                    }
+                }
+            }
+            p(.id("noResults"), .class("muted"), .custom(name: "role", value: "status"), .custom(name: "hidden", value: "")) { "No games match your search. Try a different name or tag." }
         }
         AdSlot(slot: "5850500894", responsive: true)
         SiteScripts()
@@ -131,7 +140,18 @@ struct LibraryPage: PrerenderedPage {
     }
 
     static func routes(in site: Site<Route>) -> [Route] { [.library] }
-    static func load(_ route: Route, in context: PrerenderContext<Route>) -> LibraryPage { LibraryPage() }
+    static func load(_ route: Route, in context: PrerenderContext<Route>) throws -> LibraryPage {
+        LibraryPage(games: try Game.all())
+    }
+}
+
+/// Tells visitors with JavaScript turned off why part of a page does nothing.
+struct NeedsJavaScript: HTML, Sendable {
+    let feature: String
+
+    var body: some HTML {
+        noscript { p(.class("warning")) { "\(feature) need JavaScript. Turn it on in your browser to use them." } }
+    }
 }
 
 struct AdSlot: HTML, Sendable {
@@ -158,6 +178,7 @@ struct SettingsPage: PrerenderedPage {
 
     var content: some HTML {
         h1 { "Settings" }
+        NeedsJavaScript(feature: "These settings")
         div(.class("settings")) {
             section(.class("setting")) {
                 h2 { "about:blank" }
@@ -196,6 +217,7 @@ struct ExportPage: PrerenderedPage {
     var content: some HTML {
         div(.class("prose")) {
             h1 { "Hypackel Takeout" }
+            NeedsJavaScript(feature: "Export and import")
             p(.class("muted")) { "Switching computers? Export your data here, then import the file on the new one." }
             p(.class("warning")) { "This doesn't work with Unity games, because they store information specific to your computer." }
             div(.class("actions")) {
@@ -227,7 +249,6 @@ struct LoadingPage: PrerenderedPage {
             p { "Loading…" }
             div(.class("progress")) { div {} }
         }
-        Script(src: "/assets/js/gtag.js")
     }
 
     static func routes(in site: Site<Route>) -> [Route] { [.loading] }
@@ -240,6 +261,7 @@ struct PlayPage: PrerenderedPage {
     }
 
     var content: some HTML {
+        NeedsJavaScript(feature: "Games")
         div(.class("player-layout")) {
             div {
                 div(.class("game-iframe-container"), .id("game-player")) {

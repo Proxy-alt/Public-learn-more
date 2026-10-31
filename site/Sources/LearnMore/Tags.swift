@@ -80,7 +80,8 @@ struct Script: HTML, Sendable {
     var crossOrigin = false
 
     var body: some HTML {
-        var attributes: [Attr] = [.src(src)]
+        // Deferred, so no page waits on a script before it can be read.
+        var attributes: [Attr] = [.src(src), .custom(name: "defer", value: "")]
         if let integrity { attributes.append(.custom(name: "integrity", value: integrity)) }
         if crossOrigin || integrity != nil { attributes.append(.custom(name: "crossorigin", value: "anonymous")) }
         return RawHTML(unsafe: "<script\(attributes.map(\.markup).joined())></script>")

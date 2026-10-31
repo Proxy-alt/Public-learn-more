@@ -16,9 +16,18 @@ let site = makeSite(url: "https://example.com")
 @Test func theLibraryKeepsWhatItsScriptsNeed() async throws {
     let check = try await checkEveryRoute(site)
     let html = try #require(check.html["/library/"])
-    for needed in [#"id="app-list""#, #"id="searchInput""#, #"src="/assets/js/gms.js""#] {
+    for needed in [#"id="searchInput""#, #"id="noResults""#, #"src="/assets/js/gms.js""#] {
         #expect(html.contains(needed))
     }
+}
+
+@Test func theLibraryListsEveryGameWithoutJavaScript() async throws {
+    let check = try await checkEveryRoute(site)
+    let html = try #require(check.html["/library/"])
+    let games = try Game.all()
+    #expect(games.count > 100)
+    #expect(html.components(separatedBy: #"class="app-card""#).count - 1 == games.count)
+    #expect(html.contains(#"href="/play/?Geometry%20Dash""#))
 }
 
 @Test func pagesLinkToEachOtherByRoute() async throws {
