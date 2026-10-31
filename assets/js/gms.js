@@ -83,21 +83,6 @@ function displayCards(data, reset = false) {
 	startIndex += cardsPerLoad;
 }
 
-function loadMoreCards(data) {
-	if (isLoading) return;
-
-	isLoading = true;
-	setTimeout(() => {
-		displayCards(data);
-		isLoading = false;
-
-		// Hide the "Load More" button if there are no more cards to display
-		if (startIndex >= data.length) {
-			document.getElementById("loadMoreButton").style.display = "none";
-		}
-	}, 500); // Simulate a delay for demonstration purposes
-}
-
 function fetchGames() {
 	return fetch("/index.json")
 		.then((response) => response.json())
@@ -124,24 +109,27 @@ function filterGames(data, searchTerm) {
 
 function init() {
 	const searchInput = document.getElementById("searchInput");
-	const loadMoreButton = document.getElementById("loadMoreButton");
+	const noResults = document.getElementById("noResults");
 
 	fetchGames().then((data) => {
 		const handleSearch = () => {
-			const searchTerm = searchInput.value;
+			const searchTerm = searchInput.value.trim();
 			const filteredGames = filterGames(data, searchTerm);
 			displayCards(filteredGames, true);
+			noResults.hidden = filteredGames.length > 0;
+
+			// Keep the search in the address, so it can be shared and survives going back
+			const url = new URL(window.location.href);
+			if (searchTerm) {
+				url.searchParams.set("q", searchTerm);
+			} else {
+				url.searchParams.delete("q");
+			}
+			history.replaceState(null, "", url);
 		};
 
 		searchInput.addEventListener("input", handleSearch);
-
-		const observer = new IntersectionObserver((entries) => {
-			if (entries[0].isIntersecting) {
-				loadMoreCards(data);
-			}
-		});
-
-		observer.observe(loadMoreButton);
+		searchInput.value = new URLSearchParams(window.location.search).get("q") ?? "";
 
 		handleSearch(); // Initial display of cards
 	});
@@ -183,9 +171,9 @@ function displayGame(game) {
 	game.openJustRedirect = game.openJustRedirect === true;
 
 	gameCard.innerHTML = `
-    <div id="launchgame" data-url="${game.url}" data-justOpen="${game.openJustRedirect}" data-name="${game.name}" class="app-card">
+        <a href="${game.openJustRedirect ? game.url : `/play/index.html?${encodeURIComponent(game.name)}`}" data-name="${game.name}" class="app-card">
         <div style="position: relative; display: inline-block;">
-            <img class="app-image" id="app-image" src="${gameImageSource}" alt="" onerror="handleImageError(event)">
+            <img class="app-image" src="${gameImageSource}" alt="" loading="lazy" onerror="handleImageError(event)">
             ${
 							cloudicon
 								? `
@@ -195,38 +183,18 @@ function displayGame(game) {
 						}
         </div>
         <br>
-        <h1 style="color: ${titleColor};" id="gme-name" class="title gms-title">${game.name}</h1>
-    </div>
+        <h2 style="color: ${titleColor};" class="title gms-title">${game.name}</h2>
+    </a>
 `;
 
 	gameList.appendChild(gameCard);
 }
 
-// Redirect to the game page when the game card is clicked
+// Save the game for "Jump back in" when its card is followed
 document.addEventListener("click", (event) => {
-	if (
-		event.target &&
-		(event.target.id === "launchgame" ||
-			event.target.id === "app-image" ||
-			event.target.id === "gme-name")
-	) {
-		// Find the parent node (game card) of the clicked button
-		const gameCard = event.target.closest(".app-card");
-
-		// Extract URL, name, and justOpen flag from the game card
-		const gameUrl = gameCard.getAttribute("data-url");
-		const gameName = gameCard.getAttribute("data-name");
-		const JustOpenUrl = gameCard.getAttribute("data-justOpen");
-
-		// Save the game name to local storage for jump back in
-		logGameClick(gameName);
-
-		// Check if JustOpenUrl is 'true' and redirect accordingly
-		if (JustOpenUrl === "true") {
-			window.location.href = gameUrl;
-		} else {
-			window.location.href = `/play/index.html?${gameName}`;
-		}
+	const gameCard = event.target.closest?.("#app-list .app-card");
+	if (gameCard) {
+		logGameClick(gameCard.getAttribute("data-name"));
 	}
 });
 
@@ -325,7 +293,6 @@ document.addEventListener("DOMContentLoaded", () => {
 							const playItem = createGameItem(matchedGame);
 							playItem.addEventListener("click", () => {
 								logGameClick(matchedGame.name);
-								window.location.href = `/play/index.html?${matchedGame.name}`;
 							});
 							gamesContainerSingleRow.appendChild(playItem);
 						}
@@ -396,7 +363,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	// Helper function to create a game item
 	function createGameItem(game) {
-		const gameItem = document.createElement("div");
+		const gameItem = document.createElement("a");
+		gameItem.href = `/play/index.html?${encodeURIComponent(game.name)}`;
 		gameItem.classList.add(
 			"game-item",
 			"relative",

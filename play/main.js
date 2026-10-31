@@ -223,7 +223,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ? `https://hypackelcloudflare.pages.dev/${game.imageSrc}` 
         : game.imageSrc;
 
-      const gameCard = document.createElement('div');
+      const gameCard = document.createElement('a');
+      gameCard.href = `/play/index.html?${encodeURIComponent(game.name)}`;
       gameCard.classList.add('randcard');
       gameCard.innerHTML = `
         <img src="${imageSrc}" class="card-img-top img-fluid" alt="${game.name}" style="height: 120px; object-fit: cover;">
@@ -231,9 +232,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <h6 class="card-title">${game.name}</h6>
         </div>
       `;
-      gameCard.addEventListener('click', () => {
-        window.location.href = `/play/index.html?${game.name}`;
-      });
       randomGamesContainer.appendChild(gameCard);
     }
   })
