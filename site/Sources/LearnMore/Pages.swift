@@ -1,5 +1,5 @@
 import Foundation
-import SwiftAstro
+import Skerry
 
 /// A game on the landing page, linking to the player.
 struct FeaturedGame: Sendable {

@@ -1,4 +1,4 @@
-import SwiftAstro
+import Skerry
 
 enum Shared {
     static let adSlot = Script(src: PublicAsset.adSlotJs.href)

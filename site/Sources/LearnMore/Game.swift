@@ -1,5 +1,5 @@
 import Foundation
-import SwiftAstro
+import Skerry
 
 /// A game from index.json at the repository's root, which the player also reads at /index.json.
 struct Game: Decodable, Sendable {

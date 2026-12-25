@@ -1,6 +1,6 @@
 import Testing
-import SwiftAstro
-import SwiftAstroTesting
+import Skerry
+import SkerryTesting
 @testable import LearnMore
 
 let site = makeSite(url: "https://example.com")

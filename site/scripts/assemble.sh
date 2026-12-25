@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 ROOT=$(cd .. && pwd)
 
-swift run swift-astro build
+swift run skerry build
 
 rsync -a --exclude .git --exclude .github --exclude .claude --exclude .gitignore --exclude .DS_Store --exclude /site --exclude /public \
     --exclude /index.html --exclude /library.html --exclude /settings.html --exclude /export.html \

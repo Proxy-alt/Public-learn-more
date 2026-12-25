@@ -1,8 +1,8 @@
 import Foundation
-import SwiftAstro
+import Skerry
 
-// Elements the pages' scripts and stylesheets depend on that Skerry doesn't export yet: forms
-// and buttons arrive with its typed form APIs in a later phase, and it owns script and link.
+// Elements the pages' scripts and stylesheets depend on that Skerry doesn't export: its typed
+// forms and buttons post to a server, not to a page's own scripts, and it owns script and link.
 // RawHTML is its one escape hatch, so these write only tags and escaped attributes.
 
 struct Attr: Sendable {

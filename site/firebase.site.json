@@ -4,7 +4,7 @@
     "ignore": ["**/.*", "_redirects", "README.md", "LICENSE", "CNAME", "index.php", "serve.json"],
     "headers": [
       {
-        "source": "/_astro/**",
+        "source": "/_skerry/**",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
       }
     ]

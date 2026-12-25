@@ -5,26 +5,26 @@ let package = Package(
     name: "learn-more",
     platforms: [.macOS(.v15)],
     dependencies: [
-        // Skerry, still named swift-astro until its rename lands.
-        .package(path: "../../swift-astro/swift-astro"),
+        // Patch releases only: a 0.2 may change the API.
+        .package(url: "https://github.com/Skerry-swift/skerry.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
         .executableTarget(
             name: "LearnMore",
             dependencies: [
-                .product(name: "SwiftAstro", package: "swift-astro"),
+                .product(name: "Skerry", package: "skerry"),
             ],
             exclude: ["routes.manifest"],
             resources: [.copy("Public"), .copy("Fragments")],
             plugins: [
-                .plugin(name: "SwiftAstroPlugin", package: "swift-astro"),
+                .plugin(name: "SkerryPlugin", package: "skerry"),
             ]
         ),
         .testTarget(
             name: "LearnMoreTests",
             dependencies: [
                 "LearnMore",
-                .product(name: "SwiftAstroTesting", package: "swift-astro"),
+                .product(name: "SkerryTesting", package: "skerry"),
             ]
         ),
     ]
