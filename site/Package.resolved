@@ -1,0 +1,24 @@
+{
+  "originHash" : "700f217fb8828d76ca0473cf5fea0c51a0e14157497919200fecec4ff07acf72",
+  "pins" : [
+    {
+      "identity" : "elementary",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/elementary-swift/elementary.git",
+      "state" : {
+        "revision" : "71521f6f710b523d572293b90646ea12befa5b9f",
+        "version" : "0.9.0"
+      }
+    },
+    {
+      "identity" : "skerry",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Skerry-swift/skerry.git",
+      "state" : {
+        "revision" : "69563d7f51e0f312ff5b5a332ea89ecead12e11f",
+        "version" : "0.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}

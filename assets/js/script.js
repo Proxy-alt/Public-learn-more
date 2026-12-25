@@ -951,7 +951,6 @@ const AudioPlayer = (() => {
 
 if (localStorage.getItem("autoblank") == null) {
 	localStorage.setItem("autoblank", false);
-	window.location.reload();
 }
 
 // AB Cloak
