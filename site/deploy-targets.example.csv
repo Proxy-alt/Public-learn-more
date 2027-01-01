@@ -1,0 +1,8 @@
+# Copy to deploy-targets.csv. Each row is a provider, then every project to deploy on it.
+# The provider is firebase, netlify or cloudflare.
+#
+# Each project's address comes from its provider: proj.web.app, proj.netlify.app or
+# proj.pages.dev. For a custom domain, write project=https://your.domain instead.
+
+firebase,my-project-1,my-project-2,my-project-3=https://games.example.com
+netlify,my-netlify-site

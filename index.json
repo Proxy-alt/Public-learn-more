@@ -459,7 +459,7 @@
 	},
 	{
 		"url": "/files/load/alienhominid/",
-		"imageSrc": "/files/load/alienhominid/niggersinfected.webp",
+		"imageSrc": "/files/load/alienhominid/alienhominid.webp",
 		"name": "Alien Hominid"
 	},
 	{
@@ -564,8 +564,8 @@
 	},
 
 	{
-		"url": "/files/nzp-gay/index.html",
-		"imageSrc": "/files/nzp-gay/splash.png",
+		"url": "/files/nzp-zombies/index.html",
+		"imageSrc": "/files/nzp-zombies/splash.png",
 		"name": "COD Zombies"
 	},
 

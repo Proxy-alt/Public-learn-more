@@ -1,0 +1,14 @@
+# Every page of the site. Game files, proxies and other static folders are not routes:
+# scripts/assemble.sh copies them into dist/ at their existing URLs.
+enum Route
+
+# case    shape
+home      /
+library   /library
+settings  /settings
+export    /export
+loading   /loading
+play      /play
+legal     /legal
+privacy   /legal/Privacy
+cookie    /legal/cookie
